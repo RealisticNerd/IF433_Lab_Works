@@ -16,13 +16,19 @@ fun TradeRecord.toCsv(): String {
 }
 
 fun fromCsvTrade(line: String): TradeRecord? {
-    val data = line.split(",")
+    return try {
+        val data = line.split(",")
 
-    return TradeRecord(
-        id = data[0].toInt(),
-        symbol = data[1],
-        type = data[2],
-        margin = data[3].toDouble(),
-        pnl = data[4].toDouble()
-    )
+        TradeRecord(
+            id = data[0].toInt(),
+            symbol = data[1],
+            type = data[2],
+            margin = data[3].toDouble(),
+            pnl = data[4].toDouble()
+        )
+
+    } catch (e: Exception) {
+        println("(Log) Data korup diabaikan: $line")
+        null
+    }
 }
