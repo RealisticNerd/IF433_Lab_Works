@@ -27,5 +27,8 @@ fun main() {
     val worstPerformersString = losingTrades
         .sortedBy { it.roe }
         .map { "LOSS [${it.pair} ${it.position}]: ${it.roe.formatSignedRoe()} ROE (Lev: ${it.leverage}x)" }
+    val uniquePairs = tradeHistory
+        .map { it.pair }
+        .toSet()
 
 }
