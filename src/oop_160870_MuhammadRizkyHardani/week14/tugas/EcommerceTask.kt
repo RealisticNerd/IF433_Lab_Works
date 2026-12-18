@@ -39,3 +39,36 @@ class EmailNotifier : NotificationService {
         println("Email terkirim: $message")
     }
 }
+
+interface PricingStrategy {
+    fun calculate(price: Double): Double
+}
+
+class RegularPricing : PricingStrategy {
+    override fun calculate(price: Double) = price
+}
+
+class VipPricing : PricingStrategy {
+    override fun calculate(price: Double) = price * 0.90
+}
+
+class SafeOrderProcessor(
+    private val repo: OrderRepository,
+    private val notifier: NotificationService
+) {
+    fun processOrder(itemName: String, basePrice: Double, strategy: PricingStrategy) {
+        val finalPrice = strategy.calculate(basePrice)
+        println("Memproses pesanan $itemName seharga $finalPrice")
+        repo.saveOrder("$itemName, $finalPrice, ${strategy::class.simpleName}")
+        notifier.sendNotification("Pesanan $itemName Anda telah dikonfirmasi!")
+    }
+}
+
+fun main() {
+    val processor = SafeOrderProcessor(
+        repo = CsvOrderRepository(File("orders_refactored.csv")),
+        notifier = EmailNotifier()
+    )
+    processor.processOrder("Mechanical Keyboard", 1_200_000.0, RegularPricing())
+    processor.processOrder("Ultrawide Monitor", 4_500_000.0, VipPricing())
+}
