@@ -1,0 +1,20 @@
+package oop_160870_MuhammadRizkyHardani.week09.tugas
+
+import java.util.Locale
+import kotlin.math.abs
+
+private fun Double.formatSignedRoe(): String {
+    val formatted = String.format(Locale.US, "%.1f", abs(this))
+    return if (this >= 0) "+$formatted%" else "-$formatted%"
+}
+
+fun main() {
+    val tradeHistory = listOf(
+        TradeLog("BTCUSDT", "LONG", 20, 15.5, "CLOSED"),
+        TradeLog("ETHUSDT", "SHORT", 10, -5.2, "CLOSED"),
+        TradeLog("SOLUSDT", "LONG", 15, 28.4, "CLOSED"),
+        TradeLog("BTCUSDT", "SHORT", 25, -18.7, "CLOSED"),
+        TradeLog("ETHUSDT", "LONG", 12, 8.3, "OPEN"),
+        TradeLog("AVAXUSDT", "SHORT", 10, -3.1, "OPEN")
+    )
+}
